@@ -277,7 +277,7 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
+        <div class="content has-text-justified" style="line-height: 1.4;">
           <p>
             Distribution shifts are a fundamental challenge in machine learning that can significantly limit model deployment, especially in robotics, where models must handle messy real-world scenarios. The most direct way to overcome these shifts is to collect additional data suited to the deployment domain. However, collecting this data manually can be expensive and difficult to specify. In this work, we propose AEDA, where we leverage autonomous robotic systems to collect data targeted at overcoming distribution shifts. AEDA uses large multimodal models to identify distribution shifts, construct data collection plans to address them, and execute these plans on a robot. We instantiate AEDA on a real-world mobile manipulator to improve pretrained foundation models on two tasks: depth estimation and camera-controlled video generation. For depth estimation, data from AEDA improves prediction accuracy by 17.5% overall compared to a baseline. For camera-controlled video generation, AEDA’s actively collected data improves camera pose accuracy by 10–12% across different test domains.
           </p>
@@ -295,10 +295,10 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">AEDA System</h2>
-        <figure class="image">
+        <figure class="image" style="max-width: 85%; margin-left: auto; margin-right: auto;">
           <img src="static/images/sys_overview.png" alt="System overview figure"/>
         </figure>
-        <p class="mt-4 has-text-grey">
+        <p class="mt-4 has-text-grey-dark has-text-justified" style="width: 900px; max-width: 92vw; margin-left: 50%; transform: translateX(-50%); font-size: 1.05rem;">
           <strong>AEDA System Overview.</strong>
           Given an initial prompt and data samples, the High-Level LMM Planner characterizes distribution
           shift along proposed dimensions f<sub>k</sub> and generates a structured desiderata specifying data
@@ -357,6 +357,15 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-full">
         <h2 class="title is-3">Experiment 1: Monocular Depth Estimation</h2>
+        <p class="has-text-justified" style="width: 820px; max-width: 92vw; margin-left: 50%; transform: translateX(-50%);">
+          We first apply AEDA to improve the monocular depth estimation of a pretrained LMM
+          (Qwen2.5-VL-7B-Instruct fine-tuned on SUN RGB-D), evaluated on two target domains:
+          NYU Depth V2 and ARKitScenes. AEDA&rsquo;s LMM planner characterizes the distribution shift
+          along self-proposed dimensions (e.g., distance and object size) and autonomously collects targeted
+          data to patch these gaps. Fine-tuning on this actively-collected data improves depth prediction
+          accuracy by 17.5% overall, and we further show that these gains transfer to a downstream robot
+          grasping task.
+        </p>
 
         <h3 class="title is-4 mt-5">ARKitScenes</h3>
         <div class="columns is-multiline is-centered">
@@ -414,10 +423,10 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
-        <figure class="image">
+        <figure class="image" style="width: 110%; margin-left: -5%; margin-right: -5%;">
           <img src="static/images/depth_plots.png" alt="Depth estimation results plots"/>
         </figure>
-        <p class="mt-4 has-text-grey">
+        <p class="mt-4 has-text-grey-dark has-text-justified" style="width: 900px; max-width: 92vw; margin-left: 50%; transform: translateX(-50%); font-size: 1.05rem;">
           <strong>Characterizing Data Distributions and Model Performance.</strong>
           [Left] Our LMM planner first characterizes samples from each data domain along self-proposed
           dimensions of variance (i.e., depth), and then directs data collection to patch these gaps.
@@ -463,7 +472,7 @@
             </tbody>
           </table>
         </div>
-        <p class="mt-4 has-text-grey">
+        <p class="mt-4 has-text-grey-dark has-text-justified" style="width: 900px; max-width: 92vw; margin-left: 50%; transform: translateX(-50%); font-size: 1.05rem;">
           <strong>Depth Estimation with AEDA:</strong>
           We report mean absolute error and standard deviation (in meters) of predictions on two target
           domains. We compare pre-trained baselines, fine-tuning on the train set alone, fine-tuning with
@@ -542,7 +551,7 @@
             </tbody>
           </table>
         </div>
-        <p class="mt-4 has-text-grey" style="max-width: 900px; margin-left: auto; margin-right: auto;">
+        <p class="mt-4 has-text-grey-dark has-text-justified" style="width: 900px; max-width: 92vw; margin-left: 50%; transform: translateX(-50%); font-size: 1.05rem;">
           <strong>Robot Manipulation:</strong>
           We report the success rate (10 trials) of identifying the correct block (requires correct relative
           depth), and grasping the selected block (requires correct absolute depth). For block ID, if there is
@@ -564,6 +573,15 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-full">
         <h2 class="title is-3">Experiment 2: Camera-Conditioned Video Generation</h2>
+        <p class="has-text-justified" style="width: 820px; max-width: 92vw; margin-left: 50%; transform: translateX(-50%);">
+          To test AEDA&rsquo;s generality, we apply it to a second task: camera-controlled video generation,
+          where a model must synthesize a temporally coherent video following a specified camera trajectory
+          from a single conditioning image. The base model (DualCamCtrl) is trained on room-scale
+          RealEstate10K walkthroughs, so AEDA targets the gap to the object-centric, orbiting trajectories of
+          the CO3D and uCO3D domains &mdash; autonomously collecting roughly 81k frames over 294 episodes in a
+          single 5.5-hour run. Fine-tuning on this actively-collected data improves camera pose accuracy by
+          10&ndash;12% across test domains.
+        </p>
 
         <div class="columns is-multiline is-centered">
           <div class="column is-half">
@@ -627,7 +645,7 @@
             </tbody>
           </table>
         </div>
-        <p class="mt-4 has-text-grey" style="max-width: 900px; margin-left: auto; margin-right: auto;">
+        <p class="mt-4 has-text-grey-dark has-text-justified" style="width: 900px; max-width: 92vw; margin-left: 50%; transform: translateX(-50%); font-size: 1.05rem;">
           <strong>Camera-Controlled Video Generation on CO3D and uCO3D (Targeted Domain).</strong>
           We report camera pose accuracy (rotation and translation error) and image quality metrics: Frame
           Consistency (FC), Motion Smoothness (MS), Fr&eacute;chet Inception Distance (FID), and Fr&eacute;chet
@@ -674,7 +692,7 @@
             </tbody>
           </table>
         </div>
-        <p class="mt-4 has-text-grey" style="max-width: 900px; margin-left: auto; margin-right: auto;">
+        <p class="mt-4 has-text-grey-dark has-text-justified" style="width: 900px; max-width: 92vw; margin-left: 50%; transform: translateX(-50%); font-size: 1.05rem;">
           <strong>Camera-Controlled Video Generation on EgoDex (Untargeted Domain).</strong>
           We report the same metrics as Table 3. Notably, this domain was never targeted during data
           collection, making these results a measure of passive generalization from AEDA&rsquo;s CO3D- and
