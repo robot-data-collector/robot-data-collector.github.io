@@ -218,8 +218,8 @@
                     <div class="publication-links">
                          <!-- TODO: Update with your arXiv paper ID -->
                       <span class="link-block">
-                        <a href="https://arxiv.org/pdf/<ARXIV PAPER ID>.pdf" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
+                        <a
+                        class="external-link button is-normal is-rounded is-static">
                         <span class="icon">
                           <i class="fas fa-file-pdf"></i>
                         </span>
@@ -229,8 +229,8 @@
 
                   <!-- TODO: Replace with your GitHub repository URL -->
                   <span class="link-block">
-                    <a href="https://github.com/YOUR REPO HERE" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
+                    <a
+                    class="external-link button is-normal is-rounded is-static">
                     <span class="icon">
                       <i class="fab fa-github"></i>
                     </span>
@@ -240,8 +240,8 @@
 
                 <!-- TODO: Update with your arXiv paper ID -->
                 <span class="link-block">
-                  <a href="https://arxiv.org/abs/<ARXIV PAPER ID>" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
+                  <a
+                  class="external-link button is-normal is-rounded is-static">
                   <span class="icon">
                     <i class="ai ai-arxiv"></i>
                   </span>
@@ -294,12 +294,18 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-3">Method</h2>
+        <h2 class="title is-3">AEDA System</h2>
         <figure class="image">
           <img src="static/images/sys_overview.png" alt="System overview figure"/>
         </figure>
         <p class="mt-4 has-text-grey">
-          Figure caption goes here.
+          <strong>AEDA System Overview.</strong>
+          Given an initial prompt and data samples, the High-Level LMM Planner characterizes distribution
+          shift along proposed dimensions f<sub>k</sub> and generates a structured desiderata specifying data
+          collection targets. The Low-Level Robot Controller executes this plan via a Code-as-Policies
+          executor, combining an LMM with perception and tool calls to drive the robot. Collected episodes
+          are logged and fed back to the planner, closing the loop between data analysis and autonomous
+          collection.
         </p>
       </div>
     </div>
@@ -350,7 +356,7 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full">
-        <h2 class="title is-3">Qualitative Results</h2>
+        <h2 class="title is-3">Experiment 1: Monocular Depth Estimation</h2>
 
         <h3 class="title is-4 mt-5">ARKitScenes</h3>
         <div class="columns is-multiline is-centered">
@@ -408,12 +414,15 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-3">Quantitative Results</h2>
         <figure class="image">
           <img src="static/images/depth_plots.png" alt="Depth estimation results plots"/>
         </figure>
         <p class="mt-4 has-text-grey">
-          Figure caption goes here.
+          <strong>Characterizing Data Distributions and Model Performance.</strong>
+          [Left] Our LMM planner first characterizes samples from each data domain along self-proposed
+          dimensions of variance (i.e., depth), and then directs data collection to patch these gaps.
+          [Right] We visualize model performance relative to this dimension both with and without
+          AEDA&rsquo;s actively collected data.
         </p>
 
         <div class="table-container mt-5">
@@ -454,6 +463,15 @@
             </tbody>
           </table>
         </div>
+        <p class="mt-4 has-text-grey">
+          <strong>Depth Estimation with AEDA:</strong>
+          We report mean absolute error and standard deviation (in meters) of predictions on two target
+          domains. We compare pre-trained baselines, fine-tuning on the train set alone, fine-tuning with
+          passively-collected data, and fine-tuning with AEDA&rsquo;s actively-collected data. Passive data
+          refers to AEDA data targeted at the other domain, serving as an untargeted collection baseline.
+          AEDA achieves the best performance, with the largest gains on ARKit where the distribution gap is
+          most pronounced.
+        </p>
 
       </div>
     </div>
@@ -467,7 +485,7 @@
   <div class="container is-fluid">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full">
-        <h2 class="title is-3">Block Stacking</h2>
+        <h2 class="title is-3">Leveraging Improved Depth Estimation for Robotics</h2>
 
         <div class="columns is-multiline is-centered">
           <div class="column is-one-quarter">
@@ -524,6 +542,14 @@
             </tbody>
           </table>
         </div>
+        <p class="mt-4 has-text-grey" style="max-width: 900px; margin-left: auto; margin-right: auto;">
+          <strong>Robot Manipulation:</strong>
+          We report the success rate (10 trials) of identifying the correct block (requires correct relative
+          depth), and grasping the selected block (requires correct absolute depth). For block ID, if there is
+          a tie for the closest object, we count this as 1/(# Tied Objects) successes, which represents the
+          success rate if ties are broken randomly. We also report the mean absolute error (MAE) of the depth
+          estimates across all blocks.
+        </p>
 
       </div>
     </div>
@@ -537,7 +563,7 @@
   <div class="container is-max-widescreen">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full">
-        <h2 class="title is-3">3-Way Comparison</h2>
+        <h2 class="title is-3">Experiment 2: Camera-Conditioned Video Generation</h2>
 
         <div class="columns is-multiline is-centered">
           <div class="column is-half">
@@ -582,25 +608,32 @@
             <tbody>
               <tr>
                 <td>RealEstate10K</td>
-                <td>0.673</td>
-                <td>0.593</td>
-                <td>0.9838</td>
-                <td><strong>0.9934</strong></td>
-                <td><strong>45.48</strong></td>
-                <td><strong>363.30</strong></td>
+                <td>1.99</td>
+                <td>5.69</td>
+                <td>0.9666</td>
+                <td><strong>0.9726</strong></td>
+                <td>50.30</td>
+                <td>446.7</td>
               </tr>
               <tr>
-                <td>AEDA (Passive)</td>
-                <td><strong>0.591</strong></td>
-                <td><strong>0.558</strong></td>
-                <td><strong>0.9848</strong></td>
-                <td>0.9930</td>
-                <td>45.72</td>
-                <td>365.99</td>
+                <td>AEDA (Active)</td>
+                <td><strong>1.78</strong></td>
+                <td><strong>5.18</strong></td>
+                <td><strong>0.9704</strong></td>
+                <td>0.9721</td>
+                <td><strong>44.65</strong></td>
+                <td><strong>424.0</strong></td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p class="mt-4 has-text-grey" style="max-width: 900px; margin-left: auto; margin-right: auto;">
+          <strong>Camera-Controlled Video Generation on CO3D and uCO3D (Targeted Domain).</strong>
+          We report camera pose accuracy (rotation and translation error) and image quality metrics: Frame
+          Consistency (FC), Motion Smoothness (MS), Fr&eacute;chet Inception Distance (FID), and Fr&eacute;chet
+          Video Distance (FVD). The target domain for AEDA&rsquo;s active data collection consists of CO3D and
+          uCO3D samples in an even mixture.
+        </p>
 
         <div class="table-container mt-5" style="max-width: 900px; margin-left: auto; margin-right: auto;">
           <table class="table is-hoverable is-fullwidth has-text-centered">
@@ -622,25 +655,31 @@
             <tbody>
               <tr>
                 <td>RealEstate10K</td>
-                <td>1.99</td>
-                <td>5.69</td>
-                <td>0.9666</td>
-                <td><strong>0.9726</strong></td>
-                <td>50.30</td>
-                <td>446.7</td>
+                <td>0.673</td>
+                <td>0.593</td>
+                <td>0.9838</td>
+                <td><strong>0.9934</strong></td>
+                <td><strong>45.48</strong></td>
+                <td><strong>363.30</strong></td>
               </tr>
               <tr>
-                <td>AEDA (Active)</td>
-                <td><strong>1.78</strong></td>
-                <td><strong>5.18</strong></td>
-                <td><strong>0.9704</strong></td>
-                <td>0.9721</td>
-                <td><strong>44.65</strong></td>
-                <td><strong>424.0</strong></td>
+                <td>AEDA (Passive)</td>
+                <td><strong>0.591</strong></td>
+                <td><strong>0.558</strong></td>
+                <td><strong>0.9848</strong></td>
+                <td>0.9930</td>
+                <td>45.72</td>
+                <td>365.99</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p class="mt-4 has-text-grey" style="max-width: 900px; margin-left: auto; margin-right: auto;">
+          <strong>Camera-Controlled Video Generation on EgoDex (Untargeted Domain).</strong>
+          We report the same metrics as Table 3. Notably, this domain was never targeted during data
+          collection, making these results a measure of passive generalization from AEDA&rsquo;s CO3D- and
+          uCO3D-targeted data.
+        </p>
 
       </div>
     </div>
@@ -650,7 +689,7 @@
 
 
 
-<!--BibTex citation -->
+<!-- BibTex citation (hidden for now)
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
       <div class="bibtex-header">
@@ -669,7 +708,8 @@
 }</code></pre>
     </div>
 </section>
-<!--End BibTex citation -->
+-->
+<!-- End BibTex citation -->
 
 
   <footer class="footer">
