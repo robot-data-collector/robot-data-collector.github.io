@@ -77,8 +77,8 @@
   <title>Overcoming Distribution Shifts with Autonomous Embodied Data Collection</title>
   
   <!-- Favicon and App Icons -->
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="apple-touch-icon" href="static/images/favicon.ico">
+  <link rel="icon" type="image/jpeg" href="static/images/tidybot.jpg">
+  <link rel="apple-touch-icon" href="static/images/tidybot.jpg">
   
   <!-- Critical CSS - Load synchronously -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
@@ -187,30 +187,32 @@
   </button>
 
   <main id="main-content">
-  <section class="hero">
-    <div class="hero-body">
+  <section class="hero" style="position: relative; overflow: hidden;">
+    <video autoplay muted loop playsinline
+      style="position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto; transform: translate(-50%, -50%); z-index: 0; object-fit: cover;">
+      <source src="static/videos/Speed_up.mp4" type="video/mp4">
+    </video>
+    <div style="position: absolute; inset: 0; background: rgba(255, 255, 255, 0.78); z-index: 1;"></div>
+    <div class="hero-body" style="position: relative; z-index: 2;">
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
             <!-- TODO: Replace with your paper title -->
             <h1 class="title is-1 publication-title">Overcoming Distribution Shifts with Autonomous Embodied Data Collection</h1>
+            <!--
             <div class="is-size-5 publication-authors">
-              <!-- TODO: Replace with your paper authors and their personal links -->
-              <span class="author-block">
-                <a href="FIRST AUTHOR PERSONAL LINK" target="_blank">First Author</a><sup>*</sup>,</span>
-                <span class="author-block">
-                  <a href="SECOND AUTHOR PERSONAL LINK" target="_blank">Second Author</a><sup>*</sup>,</span>
-                  <span class="author-block">
-                    <a href="THIRD AUTHOR PERSONAL LINK" target="_blank">Third Author</a>
-                  </span>
+              <span class="author-block">Pengyu Mo<sup>*</sup>,</span>
+              <span class="author-block">Saimai Lau<sup>*</sup>,</span>
+              <span class="author-block">Jensen Gao,</span>
+              <span class="author-block">Dorsa Sadigh,</span>
+              <span class="author-block">Jennifer Grannen</span>
                   </div>
 
                   <div class="is-size-5 publication-authors">
-                    <!-- TODO: Replace with your institution and conference/journal info -->
                     <span class="author-block">Institution Name<br>Conference name and year</span>
-                    <!-- TODO: Remove this line if no equal contribution -->
                     <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal Contribution</small></span>
                   </div>
+            -->
 
                   <div class="column has-text-centered">
                     <div class="publication-links">
@@ -262,12 +264,8 @@
       <!-- TODO: Replace with your teaser video -->
       <video poster="" id="tree" autoplay controls muted loop height="100%" preload="metadata">
         <!-- TODO: Add your video file path here -->
-        <source src="static/videos/banner_video.mp4" type="video/mp4">
+        <source src="static/videos/AEDA_video.mp4" type="video/mp4">
       </video>
-      <!-- TODO: Replace with your video description -->
-      <h2 class="subtitle has-text-centered">
-        Aliquam vitae elit ullamcorper tellus egestas pellentesque. Ut lacus tellus, maximus vel lectus at, placerat pretium mi. Maecenas dignissim tincidunt vestibulum. Sed consequat hendrerit nisl ut maximus. 
-      </h2>
     </div>
   </div>
 </section>
@@ -281,7 +279,7 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Distribution shifts are a fundamental challenge in machine learning that can significantly limit model deployment, especially in robotics where models must handle messy real world scenarios. The most direct way to overcome these shifts is to collect additional data suited for the deployment domain. However, collecting this data manually can be expensive and difficult to specify. In this work, we propose Autonomous Embodied Data Adaptation (AEDA), where we instead leverage autonomous robotic systems themselves to collect data targeted at overcoming distribution shifts. AEDA uses large multimodal models (LMMs) to identify distribution shifts, construct data collection plans to address them, and execute these plans on a robot. We instantiate AEDA on a real-world mobile manipulator to improve depth estimation of a pretrained foundation model, and show that its data improves prediction accuracy by 17.5% overall compared to a baseline.
+            Distribution shifts are a fundamental challenge in machine learning that can significantly limit model deployment, especially in robotics, where models must handle messy real-world scenarios. The most direct way to overcome these shifts is to collect additional data suited to the deployment domain. However, collecting this data manually can be expensive and difficult to specify. In this work, we propose AEDA, where we leverage autonomous robotic systems to collect data targeted at overcoming distribution shifts. AEDA uses large multimodal models to identify distribution shifts, construct data collection plans to address them, and execute these plans on a robot. We instantiate AEDA on a real-world mobile manipulator to improve pretrained foundation models on two tasks: depth estimation and camera-controlled video generation. For depth estimation, data from AEDA improves prediction accuracy by 17.5% overall compared to a baseline. For camera-controlled video generation, AEDA’s actively collected data improves camera pose accuracy by 10–12% across different test domains.
           </p>
         </div>
       </div>
@@ -291,105 +289,364 @@
 <!-- End paper abstract -->
 
 
-<!-- Image carousel -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <img src="static/images/carousel1.jpg" alt="First research result visualization" loading="lazy"/>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-          First image description.
-        </h2>
+<!-- Method/figure section -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Method</h2>
+        <figure class="image">
+          <img src="static/images/sys_overview.png" alt="System overview figure"/>
+        </figure>
+        <p class="mt-4 has-text-grey">
+          Figure caption goes here.
+        </p>
       </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/carousel2.jpg" alt="Second research result visualization" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-          Second image description.
-        </h2>
-      </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/carousel3.jpg" alt="Third research result visualization" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-         Third image description.
-       </h2>
-     </div>
-     <div class="item">
-      <!-- Your image here -->
-      <img src="static/images/carousel4.jpg" alt="Fourth research result visualization" loading="lazy"/>
-      <h2 class="subtitle has-text-centered">
-        Fourth image description.
-      </h2>
     </div>
   </div>
-</div>
-</div>
 </section>
-<!-- End image carousel -->
+<!-- End method/figure section -->
 
 
+<!-- Robot videos section -->
+<section class="section">
+  <div class="container is-fluid">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full">
+        <h2 class="title is-3">Autonomous Data Collection</h2>
 
-
-<!-- Youtube video -->
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <!-- Paper video. -->
-      <h2 class="title is-3">Video Presentation</h2>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          
-          <div class="publication-video">
-            <!-- TODO: Replace with your YouTube video ID -->
-            <iframe src="https://www.youtube.com/embed/JkaxUblCGz0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        <div class="columns is-multiline is-centered">
+          <div class="column is-one-quarter">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/Robot_search.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-one-quarter">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/Robot_orbit.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-one-quarter">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/Robot_zoom.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-one-quarter">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/Robot_top_down.mp4" type="video/mp4">
+            </video>
           </div>
         </div>
+
       </div>
     </div>
   </div>
 </section>
-<!-- End youtube video -->
+<!-- End robot videos section -->
 
 
-<!-- Video carousel -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3">Another Carousel</h2>
-      <div id="results-carousel" class="carousel results-carousel">
-        <div class="item item-video1">
-          <!-- TODO: Add poster image for better preview -->
-          <video poster="" id="video1" controls muted loop height="100%" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/carousel1.mp4" type="video/mp4">
-          </video>
+<!-- Qualitative results section -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full">
+        <h2 class="title is-3">Qualitative Results</h2>
+
+        <h3 class="title is-4 mt-5">ARKitScenes</h3>
+        <div class="columns is-multiline is-centered">
+          <div class="column is-one-third">
+            <figure class="image"><img src="static/images/arkit_sink1.png" alt="ARKit sink 1"/></figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="image"><img src="static/images/arkit_sink2.png" alt="ARKit sink 2"/></figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="image"><img src="static/images/arkit_cabinet.png" alt="ARKit cabinet"/></figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="image"><img src="static/images/arkit_monitor.png" alt="ARKit monitor"/></figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="image"><img src="static/images/arkit_stove.png" alt="ARKit stove"/></figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="image"><img src="static/images/arkit_chair.png" alt="ARKit chair"/></figure>
+          </div>
         </div>
-        <div class="item item-video2">
-          <!-- TODO: Add poster image for better preview -->
-          <video poster="" id="video2" controls muted loop height="100%" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/carousel2.mp4" type="video/mp4">
-          </video>
+
+        <h3 class="title is-4 mt-5">NYU Depth</h3>
+        <div class="columns is-multiline is-centered">
+          <div class="column is-one-third">
+            <figure class="image"><img src="static/images/nyu_picture.png" alt="NYU picture"/></figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="image"><img src="static/images/nyu_cabinet.png" alt="NYU cabinet"/></figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="image"><img src="static/images/nyu_shelf.png" alt="NYU shelf"/></figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="image"><img src="static/images/nyu_crock_pot.png" alt="NYU crock pot"/></figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="image"><img src="static/images/nyu_backpack.png" alt="NYU backpack"/></figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="image"><img src="static/images/nyu_curtain.png" alt="NYU curtain"/></figure>
+          </div>
         </div>
-        <div class="item item-video3">
-          <!-- TODO: Add poster image for better preview -->
-          <video poster="" id="video3" controls muted loop height="100%" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/carousel3.mp4" type="video/mp4">
-          </video>
-        </div>
+
       </div>
     </div>
   </div>
 </section>
-<!-- End video carousel -->
+<!-- End qualitative results section -->
 
 
+<!-- Depth plots section -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Quantitative Results</h2>
+        <figure class="image">
+          <img src="static/images/depth_plots.png" alt="Depth estimation results plots"/>
+        </figure>
+        <p class="mt-4 has-text-grey">
+          Figure caption goes here.
+        </p>
 
+        <div class="table-container mt-5">
+          <table class="table is-hoverable is-fullwidth has-text-centered">
+            <thead>
+              <tr>
+                <th class="has-text-centered">Model</th>
+                <th class="has-text-centered">ARKit</th>
+                <th class="has-text-centered">NYU Depth V2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pre-Trained Qwen2.5</td>
+                <td>1.121 &plusmn; 1.044</td>
+                <td>1.562 &plusmn; 1.401</td>
+              </tr>
+              <tr>
+                <td>Pre-Trained Gemini ER</td>
+                <td>0.459 &plusmn; 0.378</td>
+                <td>0.587 &plusmn; 0.561</td>
+              </tr>
+              <tr>
+                <td>FT: Train Set</td>
+                <td>0.595 &plusmn; 0.395</td>
+                <td>0.494 &plusmn; 0.637</td>
+              </tr>
+              <tr>
+                <td>FT: Train Set + Passive Data</td>
+                <td>0.426 &plusmn; 0.363</td>
+                <td>0.559 &plusmn; 1.602</td>
+              </tr>
+              <tr class="has-text-weight-bold">
+                <td>FT: Train Set + AEDA (Ours)</td>
+                <td>0.417 &plusmn; 0.431</td>
+                <td>0.469 &plusmn; 0.526</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End depth plots section -->
+
+
+<!-- Block stacking section -->
+<section class="section">
+  <div class="container is-fluid">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full">
+        <h2 class="title is-3">Block Stacking</h2>
+
+        <div class="columns is-multiline is-centered">
+          <div class="column is-one-quarter">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/grasp1.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-one-quarter">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/grasp2.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-one-quarter">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/grasp3.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-one-quarter">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/grasp4.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="table-container mt-5" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+          <table class="table is-hoverable is-fullwidth has-text-centered">
+            <thead>
+              <tr>
+                <th class="has-text-centered">Model</th>
+                <th class="has-text-centered">Block ID (&uarr;)</th>
+                <th class="has-text-centered">Grasp Success (&uarr;)</th>
+                <th class="has-text-centered">Depth MAE (&darr;)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pre-Trained Qwen2.5</td>
+                <td>19.2%</td>
+                <td>0%</td>
+                <td>5.8 cm</td>
+              </tr>
+              <tr>
+                <td>FT: SUN</td>
+                <td>71.7%</td>
+                <td>30%</td>
+                <td>5.8 cm</td>
+              </tr>
+              <tr class="has-text-weight-bold">
+                <td>FT: SUN + AEDA (Ours)</td>
+                <td>82.5%</td>
+                <td>50%</td>
+                <td>4.5 cm</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End block stacking section -->
+
+
+<!-- 3-way comparison videos section -->
+<section class="section">
+  <div class="container is-max-widescreen">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full">
+        <h2 class="title is-3">3-Way Comparison</h2>
+
+        <div class="columns is-multiline is-centered">
+          <div class="column is-half">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/3way_nolabel_co3d_161_17676_33269.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-half">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/3way_nolabel_co3d_604_94185_188896.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-half">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/3way_nolabel_uco3d_267-59948-42658.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-half">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/3way_nolabel_uco3d_47433-58842-22217.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="table-container mt-5" style="max-width: 900px; margin-left: auto; margin-right: auto;">
+          <table class="table is-hoverable is-fullwidth has-text-centered">
+            <thead>
+              <tr>
+                <th class="has-text-centered" rowspan="2" style="vertical-align: middle;">Training Data</th>
+                <th class="has-text-centered" colspan="2">Camera Pose Metrics</th>
+                <th class="has-text-centered" colspan="4">Image Quality Metrics</th>
+              </tr>
+              <tr>
+                <th class="has-text-centered">RotErr (&darr;)</th>
+                <th class="has-text-centered">TransErr (&darr;)</th>
+                <th class="has-text-centered">FC (&uarr;)</th>
+                <th class="has-text-centered">MS (&uarr;)</th>
+                <th class="has-text-centered">FID (&darr;)</th>
+                <th class="has-text-centered">FVD (&darr;)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RealEstate10K</td>
+                <td>0.673</td>
+                <td>0.593</td>
+                <td>0.9838</td>
+                <td><strong>0.9934</strong></td>
+                <td><strong>45.48</strong></td>
+                <td><strong>363.30</strong></td>
+              </tr>
+              <tr>
+                <td>AEDA (Passive)</td>
+                <td><strong>0.591</strong></td>
+                <td><strong>0.558</strong></td>
+                <td><strong>0.9848</strong></td>
+                <td>0.9930</td>
+                <td>45.72</td>
+                <td>365.99</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-container mt-5" style="max-width: 900px; margin-left: auto; margin-right: auto;">
+          <table class="table is-hoverable is-fullwidth has-text-centered">
+            <thead>
+              <tr>
+                <th class="has-text-centered" rowspan="2" style="vertical-align: middle;">Training Data</th>
+                <th class="has-text-centered" colspan="2">Camera Pose Metrics</th>
+                <th class="has-text-centered" colspan="4">Image Quality Metrics</th>
+              </tr>
+              <tr>
+                <th class="has-text-centered">RotErr (&darr;)</th>
+                <th class="has-text-centered">TransErr (&darr;)</th>
+                <th class="has-text-centered">FC (&uarr;)</th>
+                <th class="has-text-centered">MS (&uarr;)</th>
+                <th class="has-text-centered">FID (&darr;)</th>
+                <th class="has-text-centered">FVD (&darr;)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RealEstate10K</td>
+                <td>1.99</td>
+                <td>5.69</td>
+                <td>0.9666</td>
+                <td><strong>0.9726</strong></td>
+                <td>50.30</td>
+                <td>446.7</td>
+              </tr>
+              <tr>
+                <td>AEDA (Active)</td>
+                <td><strong>1.78</strong></td>
+                <td><strong>5.18</strong></td>
+                <td><strong>0.9704</strong></td>
+                <td>0.9721</td>
+                <td><strong>44.65</strong></td>
+                <td><strong>424.0</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End 3-way comparison videos section -->
 
 
 
