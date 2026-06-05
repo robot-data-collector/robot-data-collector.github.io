@@ -316,30 +316,68 @@
 
 <!-- Robot videos section -->
 <section class="section">
-  <div class="container is-fluid">
+  <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full">
         <h2 class="title is-3">Autonomous Data Collection</h2>
 
-        <div class="columns is-multiline is-centered">
-          <div class="column is-one-quarter">
+        <div class="carousel results-carousel">
+          <div class="item" style="padding: 0 0.5rem;">
             <video autoplay controls muted loop playsinline width="100%" preload="metadata">
               <source src="static/videos/Robot_search.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="column is-one-quarter">
+          <div class="item" style="padding: 0 0.5rem;">
             <video autoplay controls muted loop playsinline width="100%" preload="metadata">
               <source src="static/videos/Robot_orbit.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="column is-one-quarter">
+          <div class="item" style="padding: 0 0.5rem;">
             <video autoplay controls muted loop playsinline width="100%" preload="metadata">
               <source src="static/videos/Robot_zoom.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="column is-one-quarter">
+          <div class="item" style="padding: 0 0.5rem;">
             <video autoplay controls muted loop playsinline width="100%" preload="metadata">
               <source src="static/videos/Robot_top_down.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="carousel results-carousel mt-5">
+          <div class="item" style="padding: 0 0.5rem;">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/episode_20260526_210746.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="item" style="padding: 0 0.5rem;">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/episode_20260526_212803.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="item" style="padding: 0 0.5rem;">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/episode_20260527_000812.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="item" style="padding: 0 0.5rem;">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/episode_20260527_025409.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="item" style="padding: 0 0.5rem;">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/episode_20260527_044251.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="item" style="padding: 0 0.5rem;">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/episode_20260527_044538.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="item" style="padding: 0 0.5rem;">
+            <video autoplay controls muted loop playsinline width="100%" preload="metadata">
+              <source src="static/videos/episode_20260527_072211.mp4" type="video/mp4">
             </video>
           </div>
         </div>
@@ -356,57 +394,56 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full">
-        <h2 class="title is-3">Experiment 1: Monocular Depth Estimation</h2>
+        <h2 class="title is-3">Experiment I: Monocular Depth Estimation</h2>
         <p class="has-text-justified" style="width: 820px; max-width: 92vw; margin-left: 50%; transform: translateX(-50%);">
-          We first apply AEDA to improve the monocular depth estimation of a pretrained LMM
-          (Qwen2.5-VL-7B-Instruct fine-tuned on SUN RGB-D), evaluated on two target domains:
-          NYU Depth V2 and ARKitScenes. AEDA&rsquo;s LMM planner characterizes the distribution shift
-          along self-proposed dimensions (e.g., distance and object size) and autonomously collects targeted
-          data to patch these gaps. Fine-tuning on this actively-collected data improves depth prediction
-          accuracy by 17.5% overall, and we further show that these gains transfer to a downstream robot
-          grasping task.
+          We apply AEDA to improve monocular depth estimation with a pretrained LMM, evaluating it on two
+          target domains: NYU Depth V2 and ARKitScenes. AEDA first uses an LMM planner to characterize the
+          distribution shift between the source and target domains along self-proposed dimensions, then
+          autonomously collects targeted robot data to address the identified gaps. We fine-tune the model
+          with this actively collected data and further evaluate whether the improvements transfer to a
+          downstream robotic grasping task.
         </p>
 
         <h3 class="title is-4 mt-5">ARKitScenes</h3>
-        <div class="columns is-multiline is-centered">
-          <div class="column is-one-third">
+        <div class="carousel results-carousel">
+          <div class="item" style="padding: 0 0.5rem;">
             <figure class="image"><img src="static/images/arkit_sink1.png" alt="ARKit sink 1"/></figure>
           </div>
-          <div class="column is-one-third">
+          <div class="item" style="padding: 0 0.5rem;">
             <figure class="image"><img src="static/images/arkit_sink2.png" alt="ARKit sink 2"/></figure>
           </div>
-          <div class="column is-one-third">
+          <div class="item" style="padding: 0 0.5rem;">
             <figure class="image"><img src="static/images/arkit_cabinet.png" alt="ARKit cabinet"/></figure>
           </div>
-          <div class="column is-one-third">
+          <div class="item" style="padding: 0 0.5rem;">
             <figure class="image"><img src="static/images/arkit_monitor.png" alt="ARKit monitor"/></figure>
           </div>
-          <div class="column is-one-third">
+          <div class="item" style="padding: 0 0.5rem;">
             <figure class="image"><img src="static/images/arkit_stove.png" alt="ARKit stove"/></figure>
           </div>
-          <div class="column is-one-third">
+          <div class="item" style="padding: 0 0.5rem;">
             <figure class="image"><img src="static/images/arkit_chair.png" alt="ARKit chair"/></figure>
           </div>
         </div>
 
         <h3 class="title is-4 mt-5">NYU Depth</h3>
-        <div class="columns is-multiline is-centered">
-          <div class="column is-one-third">
+        <div class="carousel results-carousel">
+          <div class="item" style="padding: 0 0.5rem;">
             <figure class="image"><img src="static/images/nyu_picture.png" alt="NYU picture"/></figure>
           </div>
-          <div class="column is-one-third">
+          <div class="item" style="padding: 0 0.5rem;">
             <figure class="image"><img src="static/images/nyu_cabinet.png" alt="NYU cabinet"/></figure>
           </div>
-          <div class="column is-one-third">
+          <div class="item" style="padding: 0 0.5rem;">
             <figure class="image"><img src="static/images/nyu_shelf.png" alt="NYU shelf"/></figure>
           </div>
-          <div class="column is-one-third">
+          <div class="item" style="padding: 0 0.5rem;">
             <figure class="image"><img src="static/images/nyu_crock_pot.png" alt="NYU crock pot"/></figure>
           </div>
-          <div class="column is-one-third">
+          <div class="item" style="padding: 0 0.5rem;">
             <figure class="image"><img src="static/images/nyu_backpack.png" alt="NYU backpack"/></figure>
           </div>
-          <div class="column is-one-third">
+          <div class="item" style="padding: 0 0.5rem;">
             <figure class="image"><img src="static/images/nyu_curtain.png" alt="NYU curtain"/></figure>
           </div>
         </div>
@@ -491,28 +528,34 @@
 
 <!-- Block stacking section -->
 <section class="section">
-  <div class="container is-fluid">
+  <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full">
         <h2 class="title is-3">Leveraging Improved Depth Estimation for Robotics</h2>
+        <p class="has-text-justified" style="width: 820px; max-width: 92vw; margin-left: 50%; transform: translateX(-50%);">
+          To test whether AEDA&rsquo;s improved depth estimation transfers to downstream robotic manipulation,
+          we evaluate it on a grasping task in which a robot arm needs to grasp the closest block from a random
+          configuration of four blocks. This task requires both relative depth reasoning to identify the
+          nearest block and absolute depth estimation to compute a 3D grasp pose.
+        </p>
 
-        <div class="columns is-multiline is-centered">
-          <div class="column is-one-quarter">
+        <div class="carousel results-carousel mt-5">
+          <div class="item" style="padding: 0 0.5rem;">
             <video autoplay controls muted loop playsinline width="100%" preload="metadata">
               <source src="static/videos/grasp1.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="column is-one-quarter">
+          <div class="item" style="padding: 0 0.5rem;">
             <video autoplay controls muted loop playsinline width="100%" preload="metadata">
               <source src="static/videos/grasp2.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="column is-one-quarter">
+          <div class="item" style="padding: 0 0.5rem;">
             <video autoplay controls muted loop playsinline width="100%" preload="metadata">
               <source src="static/videos/grasp3.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="column is-one-quarter">
+          <div class="item" style="padding: 0 0.5rem;">
             <video autoplay controls muted loop playsinline width="100%" preload="metadata">
               <source src="static/videos/grasp4.mp4" type="video/mp4">
             </video>
@@ -569,37 +612,57 @@
 
 <!-- 3-way comparison videos section -->
 <section class="section">
-  <div class="container is-max-widescreen">
+  <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full">
-        <h2 class="title is-3">Experiment 2: Camera-Conditioned Video Generation</h2>
+        <h2 class="title is-3">Experiment II: Camera-Conditioned Video Generation</h2>
         <p class="has-text-justified" style="width: 820px; max-width: 92vw; margin-left: 50%; transform: translateX(-50%);">
-          To test AEDA&rsquo;s generality, we apply it to a second task: camera-controlled video generation,
-          where a model must synthesize a temporally coherent video following a specified camera trajectory
-          from a single conditioning image. The base model (DualCamCtrl) is trained on room-scale
-          RealEstate10K walkthroughs, so AEDA targets the gap to the object-centric, orbiting trajectories of
-          the CO3D and uCO3D domains &mdash; autonomously collecting roughly 81k frames over 294 episodes in a
-          single 5.5-hour run. Fine-tuning on this actively-collected data improves camera pose accuracy by
-          10&ndash;12% across test domains.
+          We also apply AEDA to fine-tune camera-controlled video generative models, where the model must
+          synthesize a temporally coherent and visually consistent video from a single conditioning image
+          while following a specified camera trajectory. Since the base model is trained on room-scale indoor
+          walkthroughs, AEDA targets the distribution gap to the object-centric orbiting trajectories found
+          in CO3D and uCO3D, autonomously collecting targeted robot data to bridge this gap. We then fine-tune
+          the model with this actively collected data and evaluate whether it improves generation quality and
+          camera-trajectory fidelity in the target domain.
         </p>
 
-        <div class="columns is-multiline is-centered">
-          <div class="column is-half">
+        <div class="carousel results-carousel single-slide mt-6 mb-5">
+          <div class="item" style="padding: 0 0.5rem;">
+            <div class="is-flex has-text-weight-semibold has-text-grey-dark mb-1" style="font-size: 0.85rem;">
+              <span style="flex: 1; text-align: center;">Ground Truth</span>
+              <span style="flex: 1; text-align: center;">Baseline</span>
+              <span style="flex: 1; text-align: center;">AEDA</span>
+            </div>
             <video autoplay controls muted loop playsinline width="100%" preload="metadata">
               <source src="static/videos/3way_nolabel_co3d_161_17676_33269.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="column is-half">
+          <div class="item" style="padding: 0 0.5rem;">
+            <div class="is-flex has-text-weight-semibold has-text-grey-dark mb-1" style="font-size: 0.85rem;">
+              <span style="flex: 1; text-align: center;">Ground Truth</span>
+              <span style="flex: 1; text-align: center;">Baseline</span>
+              <span style="flex: 1; text-align: center;">AEDA</span>
+            </div>
             <video autoplay controls muted loop playsinline width="100%" preload="metadata">
               <source src="static/videos/3way_nolabel_co3d_604_94185_188896.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="column is-half">
+          <div class="item" style="padding: 0 0.5rem;">
+            <div class="is-flex has-text-weight-semibold has-text-grey-dark mb-1" style="font-size: 0.85rem;">
+              <span style="flex: 1; text-align: center;">Ground Truth</span>
+              <span style="flex: 1; text-align: center;">Baseline</span>
+              <span style="flex: 1; text-align: center;">AEDA</span>
+            </div>
             <video autoplay controls muted loop playsinline width="100%" preload="metadata">
               <source src="static/videos/3way_nolabel_uco3d_267-59948-42658.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="column is-half">
+          <div class="item" style="padding: 0 0.5rem;">
+            <div class="is-flex has-text-weight-semibold has-text-grey-dark mb-1" style="font-size: 0.85rem;">
+              <span style="flex: 1; text-align: center;">Ground Truth</span>
+              <span style="flex: 1; text-align: center;">Baseline</span>
+              <span style="flex: 1; text-align: center;">AEDA</span>
+            </div>
             <video autoplay controls muted loop playsinline width="100%" preload="metadata">
               <source src="static/videos/3way_nolabel_uco3d_47433-58842-22217.mp4" type="video/mp4">
             </video>

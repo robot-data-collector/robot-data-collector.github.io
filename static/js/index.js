@@ -122,20 +122,42 @@ function setupVideoCarouselAutoplay() {
 $(document).ready(function() {
     // Check for click events on the navbar burger icon
 
-    var options = {
+    var baseOptions = {
 		slidesToScroll: 1,
-		slidesToShow: 1,
 		loop: true,
 		infinite: true,
 		autoplay: true,
 		autoplaySpeed: 5000,
+		pauseOnHover: false,
+		navigation: true,
+		pagination: false,
     }
 
-	// Initialize all div with carousel class
-    var carousels = bulmaCarousel.attach('.carousel', options);
-	
+	// Stop a carousel's autoplay permanently once the user clicks a nav arrow,
+	// switching it to manual (click-to-advance) mode.
+	function bindStopOnNav(carousels) {
+		carousels.forEach(function(carousel) {
+			if (!carousel || !carousel.element) return;
+			var navs = carousel.element.querySelectorAll('.slider-navigation-previous, .slider-navigation-next');
+			[].forEach.call(navs, function(btn) {
+				btn.addEventListener('click', function() {
+					if (typeof carousel.stop === 'function') carousel.stop();
+				});
+			});
+		});
+	}
+
+	// Most carousels show three items at a time; the 3-way comparison shows one,
+	// and the episode reel shows four.
+	var multiCarousels = bulmaCarousel.attach('.carousel:not(.single-slide):not(.show-four)', Object.assign({}, baseOptions, { slidesToShow: 3 }));
+	var singleCarousels = bulmaCarousel.attach('.carousel.single-slide', Object.assign({}, baseOptions, { slidesToShow: 1 }));
+	var fourCarousels = bulmaCarousel.attach('.carousel.show-four', Object.assign({}, baseOptions, { slidesToShow: 4 }));
+	bindStopOnNav(multiCarousels);
+	bindStopOnNav(singleCarousels);
+	bindStopOnNav(fourCarousels);
+
     bulmaSlider.attach();
-    
+
     // Setup video autoplay for carousel
     setupVideoCarouselAutoplay();
 
